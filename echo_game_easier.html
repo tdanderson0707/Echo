@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECHO — Daily Signal</title>
+<style>
+:root{--bg:#090d18;--panel:#111a2b;--line:#293852;--text:#f1f5ff;--muted:#91a0b9;--cyan:#62e6d1;--gold:#f3c66b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b3552 0%,#090d18 55%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}.wrap{width:min(1050px,100%);margin:auto;padding:25px 18px 55px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border:1px solid #3d6475;border-radius:14px;display:grid;place-items:center;color:var(--cyan);font-size:22px;background:#102631}.brand strong{letter-spacing:.18em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.17em}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px;background:#101a2a;cursor:pointer}.hero{text-align:center;margin:0 auto 22px;max-width:680px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.22em}.hero h1{font-size:clamp(38px,7vw,60px);letter-spacing:-.055em;margin:9px 0}.hero p{color:var(--muted);line-height:1.6;margin:0}.dailybar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 24px}.dailybar span{background:#111e30;border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:12px;color:var(--muted)}.dailybar b{color:var(--cyan);font-variant-numeric:tabular-nums}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}.card{background:linear-gradient(145deg,#152238ee,#101929f2);border:1px solid var(--line);border-radius:21px;padding:20px;box-shadow:0 18px 60px #0003;margin-bottom:15px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.cardhead h2{font-size:13px;letter-spacing:.12em;margin:0}.count{font-size:12px;color:var(--muted)}.count b{color:var(--cyan)}.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:20px 0 13px}.slot{border:1px solid #344762;background:#0d1727;border-radius:14px;padding:13px 4px 10px;cursor:pointer;color:var(--text);min-width:0}.slot:hover{border-color:var(--cyan);transform:translateY(-2px)}.symbol{font-size:clamp(26px,5vw,39px);display:block;margin-bottom:6px}.slot small{font-size:9px;letter-spacing:.1em;color:var(--muted)}.hint{text-align:center;color:var(--muted);font-size:12px;margin:0 0 16px}.btn{border:0;border-radius:11px;padding:13px 16px;font-weight:800;letter-spacing:.08em;cursor:pointer}.primary{background:var(--cyan);color:#071a1b;width:100%}.hintbtn{margin-top:10px;width:100%;background:#1b2a41;color:var(--gold);border:1px solid #665632}.hintbox{display:none;margin-top:10px;padding:11px 12px;border:1px solid #665632;background:#292416;border-radius:10px;color:#f5dda1;font-size:12px;line-height:1.5}.hintbox.show{display:block}.secondary{background:#1b2a41;color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.4;cursor:not-allowed}.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}.legend span{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block}.exact{background:var(--cyan)}.echo{background:var(--gold)}.history{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow:auto}.empty{border:1px dashed #34445e;border-radius:13px;padding:22px 12px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}.entry{background:#0c1626;border:1px solid #243650;border-radius:12px;padding:10px}.entrytop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}.entrytop b{font-size:10px;color:var(--muted)}.seq{font-size:19px;letter-spacing:.1em}.feedback{display:flex;gap:7px}.metric{font-size:10px;padding:5px 7px;border-radius:6px;background:#162b36;color:var(--cyan)}.metric.echo{background:#332b1b;color:var(--gold)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.stat{background:#0d1727;border:1px solid #243650;border-radius:12px;padding:12px 5px;text-align:center}.stat strong{font-size:23px;display:block;color:var(--cyan);font-variant-numeric:tabular-nums}.stat small{font-size:9px;color:var(--muted);letter-spacing:.07em}.result{display:none;margin-top:14px;border:1px solid #386c65;background:#102c2b;border-radius:13px;padding:13px}.result.show{display:block}.result strong{color:var(--cyan);display:block;margin-bottom:5px}.result p{font-size:12px;color:#b5cbc9;line-height:1.5;margin:0 0 11px}.sharegrid{font-family:monospace;white-space:pre-wrap;font-size:12px;line-height:1.7;color:#d5e4f2;background:#0a1823;padding:10px;border-radius:9px;margin:10px 0}.rule{display:flex;gap:10px;color:var(--muted);font-size:12px;line-height:1.5;margin:10px 0}.rule b{color:var(--text)}.ruleicon{width:23px;height:23px;flex:0 0 23px;border-radius:7px;background:#1b2b40;display:grid;place-items:center;color:var(--cyan)}.leaderrow{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid #243650;font-size:12px}.leaderrow:last-child{border:0}.leaderrow b{color:var(--cyan)}.field{width:100%;background:#0b1626;border:1px solid #344762;border-radius:9px;padding:11px;color:var(--text);margin:7px 0 10px}.muted{font-size:11px;color:var(--muted);line-height:1.5}.foot{text-align:center;color:#66758e;font-size:11px;margin-top:20px}.overlay{position:fixed;inset:0;background:#050914cc;display:none;place-items:center;padding:20px;z-index:4}.overlay.show{display:grid}.modal{max-width:440px;width:100%;background:#142139;border:1px solid var(--line);border-radius:18px;padding:22px}.modal p{color:var(--muted);font-size:13px;line-height:1.6}.modal h3{margin:0 0 8px}@media(max-width:720px){.layout{grid-template-columns:1fr}.wrap{padding:18px 13px 40px}.card{padding:17px}.top{margin-bottom:22px}.stats{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="mark">⌁</div><div><strong>E C H O</strong><small>CRACK THE PATTERN</small></div></div><button class="pill" id="howBtn">HOW TO PLAY ↗</button></header>
+<section class="hero"><div class="eyebrow">A NEW SIGNAL EVERY DAY</div><h1>Find the hidden signal.</h1><p>Five symbols. One secret sequence. Use logic and feedback to decode the daily pattern in eight experiments.</p></section>
+<div class="dailybar"><span>PUZZLE <b id="puzzleDate">—</b></span><span>NEW SIGNAL IN <b id="countdown">—</b></span><span>YOUR STREAK <b id="streakTop">0 🔥</b></span></div>
+<main class="layout"><section>
+<div class="card"><div class="cardhead"><h2>YOUR SIGNAL</h2><div class="count">EXPERIMENT <b id="count">0</b> / 8</div></div><div class="slots" id="slots"></div><p class="hint">Tap a slot to cycle its symbol. Each symbol can only be used once.</p><button class="btn primary" id="send">SEND SIGNAL&nbsp; →</button><button class="btn hintbtn" id="hintBtn" disabled>UNLOCK A CLUE AFTER 2 EXPERIMENTS</button><div class="hintbox" id="hintBox"></div><div class="legend"><span><i class="dot exact"></i> Exact: right symbol, right position</span><span><i class="dot echo"></i> Echo: right symbol, wrong position</span></div><div class="result" id="result"><strong id="resultTitle"></strong><p id="resultText"></p><div class="sharegrid" id="shareGrid"></div><button class="btn secondary" id="shareBtn">SHARE RESULTS ↗</button><button class="btn secondary" id="copyBtn" style="margin-left:6px">COPY</button></div></div>
+<div class="card"><div class="cardhead"><h2>YOUR STATISTICS</h2><span class="count">SAVED ON THIS DEVICE</span></div><div class="stats"><div class="stat"><strong id="played">0</strong><small>PLAYED</small></div><div class="stat"><strong id="winPct">0%</strong><small>WIN RATE</small></div><div class="stat"><strong id="currentStreak">0</strong><small>STREAK</small></div><div class="stat"><strong id="bestStreak">0</strong><small>BEST</small></div></div><p class="muted" id="average" style="text-align:center;margin:12px 0 0">Average guesses: —</p></div>
+</section><aside>
+<div class="card"><div class="cardhead"><h2>EXPERIMENT LOG</h2><span class="count" id="logCount">0 signals</span></div><div class="history" id="history"></div></div>
+<div class="card"><div class="cardhead"><h2>GLOBAL LEADERBOARD</h2><span class="count">DAILY TOP 10</span></div><div id="leaderboard"><div class="empty">The global leaderboard needs a shared database connection. Your game and personal stats work without it.</div></div><div id="leaderForm" style="display:none;margin-top:12px"><label class="muted" for="playerName">Name for the leaderboard</label><input class="field" id="playerName" maxlength="18" placeholder="Choose a display name"><button class="btn primary" id="submitScore">SUBMIT MY SCORE</button></div><p class="muted" id="leaderStatus">Leaderboard setup is required once by the site owner. See setup instructions included with this website.</p></div>
+<div class="card"><h2 style="font-size:13px;letter-spacing:.1em">HOW TO DECODE</h2><div class="rule"><span class="ruleicon">✓</span><span><b>Exact</b><br>Symbols in the correct position.</span></div><div class="rule"><span class="ruleicon">↔</span><span><b>Echo</b><br>Symbols in the sequence but in the wrong position.</span></div></div>
+</aside></main><div class="foot">ECHO · THINK DIFFERENTLY. LISTEN CLOSELY.</div></div>
+<div class="overlay" id="overlay"><div class="modal"><h3>How ECHO works</h3><p>There are five unique symbols in a secret order. Tap a slot to cycle symbols; the other slot holding that symbol swaps with it. Submit a sequence to receive two clues: Exact counts symbols in the correct position, and Echo counts symbols present but misplaced. After two experiments, you can reveal one optional clue: it gives two possible symbols for one position, and you must deduce which is correct. You get eight experiments. Everyone gets the same daily puzzle, which changes at midnight UTC.</p><button class="btn primary" id="closeHow">GOT IT</button></div></div>
+<script>
+(() => {
+  const symbols=["●","◆","▲","★","■"], STORAGE="echo_daily_v2";
+  // Optional global leaderboard: add your Supabase project URL and anon/public key here.
+  const SUPABASE_URL=""; const SUPABASE_ANON_KEY="";
+  const $=id=>document.getElementById(id);
+  const dateKey=()=>new Date().toISOString().slice(0,10);
+  function dateNum(s){return Math.floor(Date.parse(s+"T00:00:00Z")/86400000)}
+  function dailySecret(day=dateKey()){
+    let seed=2166136261;for(const ch of day){seed^=ch.charCodeAt(0);seed=Math.imul(seed,16777619)}
+    const a=[0,1,2,3,4];let x=seed>>>0;
+    for(let i=4;i>0;i--){x=(Math.imul(x,1664525)+1013904223)>>>0;let j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}
+    return a;
+  }
+  const load=()=>{try{return JSON.parse(localStorage.getItem(STORAGE))||{played:0,wins:0,totalGuesses:0,currentStreak:0,bestStreak:0,lastPlayed:null,lastWin:null,days:{}}}catch{return {played:0,wins:0,totalGuesses:0,currentStreak:0,bestStreak:0,lastPlayed:null,lastWin:null,days:{}}}};
+  let stats=load(),day=dateKey(),secret=dailySecret(day),pick=[0,1,2,3,4],history=[],finished=false,won=false,scoreSubmitted=false,hintUsed=false,hintText="";
+  function save(){localStorage.setItem(STORAGE,JSON.stringify(stats))}
+  function renderStats(){
+    const today=dateKey(), yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
+    if(stats.lastWin!==today && stats.lastWin!==yesterday) stats.currentStreak=0;
+    $("played").textContent=stats.played;$("winPct").textContent=stats.played?Math.round(stats.wins/stats.played*100)+"%":"0%";
+    $("currentStreak").textContent=stats.currentStreak;$("bestStreak").textContent=stats.bestStreak;$("streakTop").textContent=stats.currentStreak+" 🔥";
+    $("average").textContent=stats.wins?"Average guesses (wins): "+(stats.totalGuesses/stats.wins).toFixed(1):"Average guesses: —";
+  }
+  function renderSlots(){
+    $("slots").innerHTML="";
+    pick.forEach((v,i)=>{const b=document.createElement("button");b.className="slot";b.type="button";b.disabled=finished;b.innerHTML=`<span class="symbol">${symbols[v]}</span><small>POSITION ${i+1}</small>`;b.addEventListener("click",()=>{if(finished)return;const next=(pick[i]+1)%5,j=pick.indexOf(next);[pick[i],pick[j]]=[pick[j],pick[i]];renderSlots()});$("slots").appendChild(b)});
+  }
+  function renderHistory(){
+    $("history").innerHTML=history.length?"":"<div class='empty'>Your experiments will appear here.<br>Send your first signal.</div>";
+    history.forEach((h,i)=>{const el=document.createElement("div");el.className="entry";el.innerHTML=`<div class="entrytop"><b>EXPERIMENT ${i+1}</b><span class="seq">${h.guess.map(v=>symbols[v]).join(" ")}</span></div><div class="feedback"><span class="metric">EXACT · ${h.exact}</span><span class="metric echo">ECHO · ${h.echo}</span></div>`;$("history").appendChild(el)});
+    $("count").textContent=history.length;$("logCount").textContent=history.length+" signal"+(history.length===1?"":"s");
+  }
+  function restoreToday(){
+    const saved=stats.days[day];if(!saved)return;
+    history=saved.history||[];finished=!!saved.finished;won=!!saved.won;hintUsed=!!saved.hintUsed;hintText=saved.hintText||"";
+    if(finished){pick=history.length?history[history.length-1].guess.slice():pick;$("send").disabled=true;showResult()}
+    renderHistory();renderSlots();
+  }
+  function submit(){
+    if(finished)return;
+    const exact=pick.reduce((n,v,i)=>n+(v===secret[i]?1:0),0),echo=pick.reduce((n,v,i)=>n+(secret.includes(v)&&v!==secret[i]?1:0),0);
+    history.push({guess:[...pick],exact,echo});renderHistory();
+    if(exact===5)end(true);else if(history.length===8)end(false);
+    stats.days[day]={history,finished,won,hintUsed,hintText};save();
+  }
+  function end(isWin){
+    finished=true;won=isWin;$("send").disabled=true;
+    const prior=stats.days[day];if(!prior||!prior.finished){
+      stats.played++;if(isWin){stats.wins++;stats.totalGuesses+=history.length;const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);stats.currentStreak=stats.lastWin===yesterday?stats.currentStreak+1:1;stats.bestStreak=Math.max(stats.bestStreak,stats.currentStreak);stats.lastWin=day}else stats.currentStreak=0;
+      stats.lastPlayed=day;
+    }
+    stats.days[day]={history,finished:true,won:isWin,hintUsed,hintText};save();renderStats();renderSlots();showResult();
+    if(isWin && SUPABASE_URL && SUPABASE_ANON_KEY)$("leaderForm").style.display="block";
+  }
+  function revealHint(){
+    if(finished||hintUsed||history.length<2)return;
+    const position=(dateNum(day)+history.length)%5;
+    const trueSymbol=secret[position];
+    const decoys=symbols.map((_,i)=>i).filter(i=>i!==trueSymbol);
+    const decoy=decoys[(dateNum(day)+position)%decoys.length];
+    const choices=[trueSymbol,decoy].sort((a,b)=>a-b).map(v=>symbols[v]).join(" or ");
+    hintText=`CLUE: Position ${position+1} contains ${choices}. One is correct; use your previous Exact and Echo feedback to work out which.`;
+    hintUsed=true;stats.days[day]={history,finished,won,hintUsed,hintText};save();renderHistory();
+  }
+  function makeShare(){
+    const rows=history.map(h=>" "+Array.from({length:5},(_,i)=>h.guess[i]===secret[i]?"🟩":secret.includes(h.guess[i])?"🟨":"⬛").join("")).join("\n");
+    return `ECHO ${day} ${won?history.length+"/8":"X/8"}\n${rows}\nPlay: ${location.href}`;
+  }
+  function showResult(){
+    $("result").classList.add("show");$("resultTitle").textContent=won?"SIGNAL DECODED ✓":"SIGNAL LOST";
+    $("resultText").textContent=won?`You solved today's signal in ${history.length} experiment${history.length===1?"":"s"}. Your result is ready to share.`:`Today's signal was ${secret.map(v=>symbols[v]).join(" ")}. A new puzzle arrives at midnight UTC.`;
+    $("shareGrid").textContent=makeShare();
+    if(won && SUPABASE_URL && SUPABASE_ANON_KEY)$("leaderForm").style.display="block";
+  }
+  async function share(){const t=makeShare();try{if(navigator.share)await navigator.share({title:"My ECHO result",text:t});else{await navigator.clipboard.writeText(t);$("shareBtn").textContent="COPIED ✓"}}catch(e){}}
+  async function submitScore(){
+    const name=$("playerName").value.trim();if(!name){$("leaderStatus").textContent="Enter a display name first.";return}
+    if(!SUPABASE_URL||!SUPABASE_ANON_KEY){$("leaderStatus").textContent="Leaderboard is not configured yet.";return}
+    try{
+      const r=await fetch(SUPABASE_URL+"/rest/v1/echo_scores",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Prefer":"return=minimal"},body:JSON.stringify({puzzle_date:day,display_name:name,guesses:history.length})});
+      if(!r.ok)throw new Error(await r.text());scoreSubmitted=true;$("leaderStatus").textContent="Score submitted!";loadLeaderboard();
+    }catch(e){$("leaderStatus").textContent="Could not submit score. Check the leaderboard setup and try again."}
+  }
+  async function loadLeaderboard(){
+    if(!SUPABASE_URL||!SUPABASE_ANON_KEY)return;
+    try{const url=SUPABASE_URL+"/rest/v1/echo_scores?select=display_name,guesses& puzzle_date=eq."+day+"&order=guesses.asc,created_at.asc&limit=10".replace("& ","&");
+      const r=await fetch(url,{headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY}});if(!r.ok)throw new Error();
+      const data=await r.json();$("leaderboard").innerHTML=data.length?data.map((x,i)=>`<div class="leaderrow"><span>${i+1}. ${escapeHtml(x.display_name)}</span><b>${x.guesses}/8</b></div>`).join(""):"<div class='empty'>No scores yet today. Be the first!</div>";$("leaderStatus").textContent="Today's top solvers";
+    }catch{$("leaderStatus").textContent="Leaderboard connection unavailable."}
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+  function updateCountdown(){
+    const now=new Date(),next=new Date();next.setUTCHours(24,0,0,0);let ms=next-now;
+    const h=String(Math.floor(ms/3600000)).padStart(2,"0"),m=String(Math.floor(ms%3600000/60000)).padStart(2,"0"),s=String(Math.floor(ms%60000/1000)).padStart(2,"0");$("countdown").textContent=`${h}:${m}:${s}`;
+    const today=dateKey();if(today!==day){location.reload()}
+  }
+  $("puzzleDate").textContent=day;$("send").addEventListener("click",submit);$("hintBtn").addEventListener("click",revealHint);$("shareBtn").addEventListener("click",share);
+  $("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(makeShare());$("copyBtn").textContent="COPIED ✓"}catch{$("copyBtn").textContent="SELECT RESULTS TO COPY"}});
+  $("submitScore").addEventListener("click",submitScore);$("howBtn").addEventListener("click",()=>$("overlay").classList.add("show"));$("closeHow").addEventListener("click",()=>$("overlay").classList.remove("show"));$("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))$("overlay").classList.remove("show")});
+  renderSlots();renderHistory();renderStats();restoreToday();updateCountdown();setInterval(updateCountdown,1000);loadLeaderboard();
+})();
+</script></body></html>
