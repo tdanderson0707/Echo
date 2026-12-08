@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECHO — Daily Logic Puzzle</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1118;--panel:#151e29;--line:#2b3949;--muted:#9aabba;--text:#f3f6fa;--accent:#8dd5c2;--gold:#f1c879;--red:#e58b8b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#182635 0,#0c1118 48%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(760px,92vw);margin:0 auto;padding:28px 0 60px}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px}
+h1{font-size:2rem;letter-spacing:.18em;margin:0}.sub{color:var(--muted);font-size:.9rem}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--muted);font-size:.8rem}
+h2{font-size:1.08rem;margin:0 0 10px}.panel{background:rgba(21,30,41,.9);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.intro{color:#c5d0db;margin:16px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#101821;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:1.35rem}.stat span{font-size:.75rem;color:var(--muted)}
+.symbols,.guess{display:flex;gap:8px;flex-wrap:wrap}#symbolPicker{display:grid;grid-template-columns:repeat(4,48px);gap:8px;justify-content:start;align-items:start}.symbol{width:48px;height:48px;min-width:48px;flex:none;border:1px solid #526477;background:#202d3b;border-radius:12px;font-size:1.5rem;cursor:pointer;color:white}.symbol:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.symbol.selected{border-color:var(--accent);background:#24483f;box-shadow:0 0 0 2px #8dd5c255}
+.guess{align-items:center;margin:10px 0;padding:10px;background:#101821;border-radius:12px}.peg{width:32px;height:32px;border-radius:9px;background:#263647;display:grid;place-items:center;font-size:1.15rem}.feedback{margin-left:auto;color:var(--muted);font-size:.88rem}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+button.action{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;background:var(--accent);color:#10211e}button.secondary{background:#263647;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.4;cursor:not-allowed}
+.note{color:var(--muted);font-size:.9rem}.status{min-height:28px;margin-top:10px;color:var(--gold)}.history{max-height:330px;overflow:auto}.history .guess{margin:8px 0}
+.hidden{display:none}.hint{border-left:3px solid var(--gold);padding:8px 12px;background:#2a261d;border-radius:7px;color:#f5d99d;margin-top:12px}
+.footer{margin-top:20px;text-align:center;color:var(--muted);font-size:.8rem}
+@media(max-width:520px){main{padding-top:18px}.stats{grid-template-columns:repeat(2,1fr)}#symbolPicker{grid-template-columns:repeat(4,43px)}.symbol{width:43px;height:43px;min-width:43px}.feedback{width:100%;margin-left:0}}
+</style>
+</head>
+<body>
+<main>
+ <header class="top"><div><h1>ECHO</h1><div class="sub">A daily experiment in deduction</div></div><div class="pill" id="dateLabel">DAILY PUZZLE</div></header>
+ <p class="intro">A hidden sequence of five unique symbols is waiting to be discovered. Make experiments, study the echoes, and use logic to crack the code.</p>
+ <section class="panel">
+  <div class="stats">
+   <div class="stat"><b id="played">0</b><span>PLAYED</span></div><div class="stat"><b id="wins">0</b><span>WINS</span></div><div class="stat"><b id="streak">0</b><span>CURRENT STREAK</span></div><div class="stat"><b id="average">—</b><span>AVG. GUESSES</span></div>
+  </div>
+ </section>
+ <section class="panel">
+  <h2>Your experiment <span class="note" id="remaining">8 attempts remaining</span></h2>
+  <p class="note">Choose five different symbols. Tap a symbol again to remove it. The order matters.</p>
+  <div class="symbols" id="symbolPicker" aria-label="Choose symbols"></div>
+  <div class="actions"><button class="action" id="submit">Run experiment</button><button class="action secondary" id="clear">Clear</button><button class="action secondary" id="hintBtn">Reveal a hint</button></div>
+  <div id="hintBox" class="hint hidden"></div><div class="status" id="status" role="status" aria-live="polite"></div>
+ </section>
+ <section class="panel"><h2>Experiment log</h2><div id="history" class="history"><p class="note">Your results will appear here.</p></div></section>
+ <section class="panel hidden" id="endPanel"><h2 id="endTitle">Experiment complete</h2><p id="endText"></p><div class="actions"><button class="action" id="share">Share results</button></div></section>
+ <div class="footer">New puzzle every day · Resets at midnight UTC · Your stats are saved on this device</div>
+</main>
+<script>
+(()=>{
+const SYMBOLS=['◆','●','▲','■','✦','✚','☾','⬟'];
+const DAY=Math.floor(Date.now()/86400000);
+const date=new Date().toISOString().slice(0,10);
+const seed=DAY+271828;
+function rng(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function makeAnswer(){let a=[...SYMBOLS],r=rng(seed);for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,5)}
+const answer=makeAnswer();
+const key='echoDailyStatsV2';
+let stats={played:0,wins:0,streak:0,best:0,totalGuesses:0,lastDate:'',lastWin:false};
+try{stats={...stats,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
+let guesses=[],selected=[],finished=false,hintUsed=false;
+const $=id=>document.getElementById(id);
+$('dateLabel').textContent='PUZZLE '+date;
+function save(){localStorage.setItem(key,JSON.stringify(stats))}
+function renderStats(){$('played').textContent=stats.played;$('wins').textContent=stats.wins;$('streak').textContent=stats.streak;$('average').textContent=stats.wins?(stats.totalGuesses/stats.wins).toFixed(1):'—'}
+function renderPicker(){let p=$('symbolPicker');p.innerHTML='';SYMBOLS.forEach(s=>{let b=document.createElement('button');b.className='symbol'+(selected.includes(s)?' selected':'');b.textContent=s;b.setAttribute('aria-label','Symbol '+s);b.onclick=()=>{if(finished)return;if(selected.includes(s))selected=selected.filter(x=>x!==s);else if(selected.length<5)selected.push(s);renderPicker()};p.appendChild(b)});$('submit').disabled=selected.length!==5||finished}
+function renderHistory(){let h=$('history');h.innerHTML='';if(!guesses.length){h.innerHTML='<p class="note">Your results will appear here.</p>';return}guesses.forEach((g,i)=>{let row=document.createElement('div');row.className='guess';let seq=document.createElement('div');seq.className='symbols';g.guess.forEach(s=>{let p=document.createElement('span');p.className='peg';p.textContent=s;seq.appendChild(p)});let f=document.createElement('span');f.className='feedback';f.textContent=`${g.exact} Exact · ${g.echo} Echo`;row.append(seq,f);h.appendChild(row)})}
+function updateRemaining(){$('remaining').textContent=(8-guesses.length)+' attempts remaining'}
+function finish(won){finished=true;stats.played++;if(won){stats.wins++;stats.streak=stats.lastDate===new Date(Date.now()-86400000).toISOString().slice(0,10)?stats.streak+1:1;stats.totalGuesses+=guesses.length;stats.best=Math.max(stats.best,stats.streak);stats.lastWin=true}else{stats.streak=0;stats.lastWin=false}stats.lastDate=date;save();renderStats();$('endPanel').classList.remove('hidden');$('endTitle').textContent=won?'Sequence decoded!':'Experiment ended';$('endText').textContent=won?`You found the sequence in ${guesses.length} experiments. The hidden sequence was ${answer.join(' ')}`:`Out of experiments. The hidden sequence was ${answer.join(' ')}. Come back tomorrow for a new puzzle.`;$('status').textContent=won?'Excellent deduction.':'The experiment is complete.';renderPicker()}
+$('submit').onclick=()=>{if(selected.length!==5||finished)return;let exact=0,common=0;selected.forEach((s,i)=>{if(s===answer[i])exact++;if(answer.includes(s))common++});let echo=common-exact;guesses.push({guess:[...selected],exact,echo});selected=[];renderPicker();renderHistory();updateRemaining();$('status').textContent=`Feedback: ${exact} Exact and ${echo} Echo.`;if(exact===5)finish(true);else if(guesses.length===8)finish(false)};
+$('clear').onclick=()=>{selected=[];renderPicker();$('status').textContent='Selection cleared.'};
+$('hintBtn').onclick=()=>{if(finished||hintUsed||guesses.length<2){$('status').textContent=hintUsed?'You have already used today’s hint.':'The hint unlocks after two experiments.';return}hintUsed=true;let pos=(seed%5);let possibilities=SYMBOLS.filter(s=>s===answer[pos]||!answer.includes(s)).slice(0,2);if(!possibilities.includes(answer[pos]))possibilities[0]=answer[pos];if(possibilities.length<2)possibilities.push(SYMBOLS.find(s=>s!==possibilities[0]&&!answer.includes(s)));$('hintBox').classList.remove('hidden');$('hintBox').textContent=`Hint: Position ${pos+1} contains either ${possibilities[0]} or ${possibilities[1]}.`;$('hintBtn').disabled=true};
+$('share').onclick=()=>{let text=`ECHO ${date}\\n${guesses.map(g=>`${'🟩'.repeat(g.exact)}${'🟨'.repeat(g.echo)}⬛`.slice(0,5)).join('\\n')}\\n${finished&&guesses.at(-1)?.exact===5?guesses.length+'/8':'X/8'}\\nPlay ECHO: ${location.href}`;if(navigator.share)navigator.share({text}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(text);$('status').textContent='Results copied to clipboard.'}};
+renderStats();renderPicker();updateRemaining();
+})();
+</script>
+</body>
+</html>
